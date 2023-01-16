@@ -3,10 +3,14 @@ Welcome to the py-icare wiki!
 ## Example data
 Example datasets are provided at the [`data/`](https://github.com/jeyabbalas/py-icare/tree/master/data) directory of this repository. Users can use them to explore the different features available in iCARE and examine the outputs that they generate.
 
-- [`bc_model_covariates_info.json`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_model_covariates_info.json): metadata about covariate data ()— family history (`famhist`), age at menarche (`menarche_dec` in categories of years), age at menopause
-- [`bc_model_formula.txt`]():
-- [`bc_72_snps.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_72_snps.csv):
-- [`bc_model_formula.txt`]():
+- [`bc_model_covariates_info.json`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_model_covariates_info.json): a JSON file containing the metadata about the risk factors present in the covariate dataset (`reference_covariate_data.csv`). For each risk factor, the provided metadata includes information such as— the data type (`type`; either `"continuous"` or `"discrete"`), a list of categories if the variable is discrete (`levels`), and optionally the reference category of the discrete variable (`ref`). If a reference category is not provided for a discrete variable, the first listed category under (`levels`) is assumed to be the reference value.
+
+- [`bc_model_formula.txt`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_model_formula.txt): a [patsy formula](https://patsy.readthedocs.io/en/latest/formulas.html), which is a symbolic description of the covariate model to be fitted. Patsy is a Python substitute for [R's formula class objects](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/formula). If you are an R programmer, please read the [patsy manual](https://patsy.readthedocs.io/en/latest/formulas.html) since it is not a perfect drop-in replacement for R's formula syntax.
+
+- [`bc_72_snps.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_72_snps.csv): published SNP information (odds ratios and SNP frequencies). Reference: [Michailidou, Kyriaki, et al. "Association analysis identifies 65 new breast cancer risk loci." Nature 551.7678 (2017): 92-94.](https://www.nature.com/articles/nature24284).
+
+- [`bc_model_log_odds_ratios.json`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_model_log_odds_ratios.json):
+
 - [`reference_covariate_data.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/reference_covariate_data.csv):
 
 | Variable name      | Description                                                    | Value encoding                                                                                                                                        |
@@ -26,7 +30,11 @@ Example datasets are provided at the [`data/`](https://github.com/jeyabbalas/py-
 | `alcoholdweek_dec` | Alcohol (drinks/week)                                          | `{1: "none" (reference), 4: 0-0.4, 5: 0.4-0.8, 6: 0.8-1.5, 7: 1.5-3.2, 8: 3.2-5.7, 9: 5.7-9.8, 10: >9.8}`                                             |
 | `ever_smoke`       | Smoking status                                                 | `{0: "never" (reference), 1: "ever"}`                                                                                                                 |
 
-- [`validation_cohort_data.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/validation_cohort_data.csv): a simulated dataset of a full cohort study of 50,000 women. This dataset helps illustrate the model validation capabilities of iCARE. The variables in this dataset are as follows.
+- [`new_covariates_profile.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/new_covariates_profile.csv): a test dataset specifying the risk factors (same variables as in the reference covariate dataset `reference_covariate_data.csv`) of three hypothetical individuals.
+
+- [`new_snp_profile.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/new_snp_profile.csv): a test dataset specifying the allele dosages for the breast cancer-associated SNPs (same SNPs as in the `bc_72_snps.csv` file) of three hypothetical individuals. Note that some of the SNPs for some individuals are missing.
+
+- [`validation_cohort_data.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/validation_cohort_data.csv): a simulated dataset of a full cohort study of 50,000 individuals. This dataset helps illustrate the model validation capabilities of iCARE. The variables in this dataset are as follows.
 
 | Variable name       | Description                                                                                                                                              | Value encoding             |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|
