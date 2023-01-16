@@ -1,7 +1,7 @@
 Welcome to the py-icare wiki!
 
 ## Example data
-Example datasets are provided at the [`data/`](https://github.com/jeyabbalas/py-icare/tree/master/data) directory of this repository.
+Example datasets are provided at the [`data/`](https://github.com/jeyabbalas/py-icare/tree/master/data) directory of this repository. Users can use them to explore the different features in iCARE and the output that it generates.
 
 - [`bc_model_covariates_info.json`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_model_covariates_info.json): metadata about covariate data ()— family history (`famhist`), age at menarche (`menarche_dec` in categories of years), age at menopause
 - [`bc_model_formula.txt`]():
