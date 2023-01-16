@@ -1,17 +1,20 @@
 Welcome to the py-icare wiki!
 
 ## Example data
-Example datasets are provided at the [`data/`](https://github.com/jeyabbalas/py-icare/tree/master/data) directory of this repository. Users can use them to explore the different features available in iCARE and examine the outputs that they generate.
 
-- [`bc_model_covariates_info.json`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_model_covariates_info.json): a JSON file containing the metadata about the risk factors present in the covariate dataset (`reference_covariate_data.csv`). For each risk factor, the provided metadata includes information such as— the data type (`type`; either `"continuous"` or `"discrete"`), a list of categories if the variable is discrete (`levels`), and optionally the reference category of the discrete variable (`ref`). If a reference category is not provided for a discrete variable, the first listed category under (`levels`) is assumed to be the reference value.
+Example datasets are provided at the [`data/`](https://github.com/jeyabbalas/py-icare/tree/master/data) directory of this repository. Users can use them to explore the different features of iCARE and examine the outputs that they generate.
+
+- [`breast_cancer_covariates_info.json`](https://github.com/jeyabbalas/py-icare/blob/master/data/breast_cancer_covariates_info.json): the metadata associated with the risk factors present in the covariate dataset (`reference_covariate_data.csv`). For each risk factor, the provided metadata includes information on— the data type (`type`; either `"continuous"` or `"discrete"`), a list of categories if the variable is discrete (`levels`), and optionally the reference category of the discrete variable (`ref`). If a reference category is not provided for a discrete variable, the first listed category under (`levels`) is assumed to be the reference value.
 
 - [`bc_model_formula.txt`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_model_formula.txt): a [patsy formula](https://patsy.readthedocs.io/en/latest/formulas.html), which is a symbolic description of the covariate model to be fitted. Patsy is a Python substitute for [R's formula class objects](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/formula). If you are an R programmer, please [read the patsy manual](https://patsy.readthedocs.io/en/latest/R-comparison.html) since patsy is not a perfect drop-in replacement for R's formula syntax.
 
-- [`bc_72_snps.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_72_snps.csv): published SNP information (odds ratios and SNP frequencies). Reference: [Michailidou, Kyriaki, et al. "Association analysis identifies 65 new breast cancer risk loci." Nature 551.7678 (2017): 92-94.](https://www.nature.com/articles/nature24284).
+- [`breast_cancer_72_snps_info.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/breast_cancer_72_snps_info.csv): published information (SNP name, odds ratio, and allele frequency) on 72 breast cancer-associated SNPs. Reference: [Michailidou, Kyriaki, et al. "Association analysis identifies 65 new breast cancer risk loci." Nature 551.7678 (2017): 92-94.](https://www.nature.com/articles/nature24284)
 
 - [`bc_model_log_odds_ratios.json`](https://github.com/jeyabbalas/py-icare/blob/master/data/bc_model_log_odds_ratios.json):
 
-- [`reference_covariate_data.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/reference_covariate_data.csv):
+- [`bc_model_log_odds_ratios_post_50.json`]()
+
+- [`reference_covariate_data.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/reference_covariate_data.csv): Reference: 1) [2010 National Health Interview Survey (NHIS) Public Use Data Release, NHIS Survey Description. 2011. (Accessed at ftp://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2010/srvydesc.pdf.)](ftp://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHIS/2010/srvydesc.pdf); 2) [Centers for Disease Control and Prevention (CDC). National Center for Health Statistics (NCHS). National Health and Nutrition Examination Survey Questionnaire. Hyattsville, MD: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention; 2010](https://wwwn.cdc.gov/nchs/nhanes/default.aspx).
 
 | Variable name      | Description                                                    | Value encoding                                                                                                                                        |
 |--------------------|----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -29,6 +32,12 @@ Example datasets are provided at the [`data/`](https://github.com/jeyabbalas/py-
 | `rd2_currhrt`      | Current use of HRT                                             | `{0: "otherwise" (reference), 1: "post-menopausal and current HRT user"}`                                                                             |
 | `alcoholdweek_dec` | Alcohol (drinks/week)                                          | `{1: "none" (reference), 4: 0-0.4, 5: 0.4-0.8, 6: 0.8-1.5, 7: 1.5-3.2, 8: 3.2-5.7, 9: 5.7-9.8, 10: >9.8}`                                             |
 | `ever_smoke`       | Smoking status                                                 | `{0: "never" (reference), 1: "ever"}`                                                                                                                 |
+
+- [`reference_covariate_data_post_50.csv`]()
+
+- [`age_specific_breast_cancer_incidence_rates.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/age_specific_breast_cancer_incidence_rates.csv): age-specific breast cancer incidence rates. Reference: [Surveillance, Epidemiology, and End Results (SEER) Program SEER*Stat Database: Incidence - SEER 18 Regs Research Data, Nov 2011 Sub, Vintage 2009 Pops (2000-2009) <Katrina/Rita Population Adjustment> - Linked To County Attributes - Total U.S., 1969-2010 Counties. In: National Cancer Institute D, Surveillance Research Program, Surveillance Systems Branch, ed. SEER18 ed](https://seer.cancer.gov/).
+
+- [age_specific_all_cause_mortality_rates.csv](https://github.com/jeyabbalas/py-icare/blob/master/data/age_specific_all_cause_mortality_rates.csv): age-specific all-cause mortality rates. Reference: [Centers for Disease Control and Prevention (CDC), National Center for Health Statistics (NCHS). Underlying Cause of Death 1999-2011 on CDC WONDER Online Database, released 2014. Data are from the Multiple Cause of Death Files, 1999-2011, as compiled from data provided by the 57 vital statistics jurisdictions through the Vital Statistics Cooperative Program. Accessed at http://wonder.cdc.gov/ucd-icd10.html on Aug 26, 2014](https://wonder.cdc.gov/).
 
 - [`new_covariates_profile.csv`](https://github.com/jeyabbalas/py-icare/blob/master/data/new_covariates_profile.csv): a test dataset specifying the risk factors (same variables as in the reference covariate dataset `reference_covariate_data.csv`) of three hypothetical individuals.
 
